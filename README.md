@@ -1,19 +1,32 @@
-# Embeddings Quantizer
+# embeddings-quantizer
 
-[![CI](https://github.com/txltedxgod/embeddings-quantizer/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/embeddings-quantizer/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[English](README.md) · [Українська](README.uk.md)
 
-High-performance vector quantization engine in Python 3.11+ & NumPy implementing 8-bit Scalar Quantization (SQ8), 1-bit Binary Quantization (BQ), and Product Quantization (PQ) with K-Means codebooks and Asymmetric Distance Computation (ADC).
+NumPy and **FastAPI** vector quantization engine implementing SQ8 (`ScalarQuantizer8Bit`), 1-bit packed Binary (`BinaryQuantizer` + Hamming search), and Product Quantization (`ProductQuantizer` K-Means + ADC search).
 
-## Features
-- **SQ8 (`ScalarQuantizer8Bit`)**: 4x compression with per-vector calibration and direct uint8 asymmetric inner-product ranking (`asymmetric_dot_search`).
-- **1-Bit Binary (`BinaryQuantizer`)**: 32x packed bit compression with fast lookup-table Hamming ranking.
-- **Product Quantization (`ProductQuantizer`)**: Orthogonal subspace K-Means training (`fit`/`encode`/`decode`) and ADC LUT nearest-neighbor search (`asymmetric_search`).
-- **REST API**: `/health`, `POST /api/v1/quantize`, `POST /api/v1/quantize/binary`, `POST /api/v1/pq/fit-encode`.
+---
 
-## Testing
+## Quick Start
+
 ```bash
+pip install -r requirements.txt
+uvicorn quantizer.api:app --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+## Testing & Linting
+
+```bash
+pip install -r requirements.txt pytest ruff httpx
 ruff check .
 pytest -v tests/
 ```
+
+## License
+
+[MIT](LICENSE)
